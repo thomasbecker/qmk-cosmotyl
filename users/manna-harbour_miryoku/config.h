@@ -7,10 +7,10 @@
 
 #include "custom_config.h"
 
-// Lowered from 200 for snappier mods; safe because Chordal Hold + Permissive
-// Hold + Flow Tap (custom_config.h / keymap.c) prevent fast-roll misfires.
+// Original 200 ms tap/hold threshold. Chordal Hold (custom_config.h) protects
+// fast same-hand rolls, so the term stays at the value that typed best.
 #undef TAPPING_TERM
-#define TAPPING_TERM 180
+#define TAPPING_TERM 200
 
 // Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
 #define QUICK_TAP_TERM 0

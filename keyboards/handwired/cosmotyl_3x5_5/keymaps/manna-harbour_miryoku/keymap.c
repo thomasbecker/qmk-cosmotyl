@@ -31,15 +31,6 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
 );
 // clang-format on
 
-// Flow Tap applies only to the home-row mods. Layer-taps (thumbs) are excluded
-// so a fast letter->layer hold for symbols/numbers isn't forced into its tap.
-uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
-    if (IS_QK_LAYER_TAP(keycode)) {
-        return 0;
-    }
-    return FLOW_TAP_TERM;
-}
-
 #define SAFE_BRIGHTNESS 180 // Reduce from 255 to help with power management
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {

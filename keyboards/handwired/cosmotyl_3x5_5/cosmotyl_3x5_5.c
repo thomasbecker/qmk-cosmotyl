@@ -23,7 +23,7 @@ led_config_t g_led_config = {
         { 9,  8,  7,  6,  5  },         // { L20, L21, L22, L23, L24 }
         { NO_LED, NO_LED, 4, 3, 2 },    // { XXX, XXX, L25, L26, L27 }
         { NO_LED, NO_LED, NO_LED, 1, 0 },// { XXX, XXX, XXX, L28, L29 }
-        // { NO_LED, NO_LED, NO_LED, NO_LED, NO_LED }, // { XXX, XXX, XXX, XXX, L30 }
+        { NO_LED, NO_LED, NO_LED, NO_LED, NO_LED }, // { XXX, XXX, XXX, XXX, L30 }
 
         { 39, 38, 37, 36, 35 },         // { R00, R01, R02, R03, R04 }
         { 30, 31, 32, 33, 34 },         // { R10, R11, R12, R13, R14 }
