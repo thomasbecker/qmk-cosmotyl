@@ -5,13 +5,13 @@
 enum layer_names { BASE = 0, MEDIA = 6, NAV = 4, MOUSE = 5, SYM = 8, NUM = 7, FUN = 9 };
 // clang-format off
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
-    [BASE]  = {ENCODER_CCW_CW(KC_PGUP, KC_PGDN)},    // Mouse wheel scroll
-    [MEDIA] = {ENCODER_CCW_CW(KC_MEDIA_PREV_TRACK, KC_MEDIA_NEXT_TRACK)}, // Track prev/next
-    [NAV]   = {ENCODER_CCW_CW(KC_HOME, KC_END)},              // Start/End of line
-    [MOUSE] = {ENCODER_CCW_CW(MS_WHLL, MS_WHLR)}, // Horizontal scroll
-    [SYM]   = {ENCODER_CCW_CW(LCTL(KC_Z), LCTL(KC_Y))},      // Undo/Redo
-    [NUM]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},            // Volume control
-    [FUN]   = {ENCODER_CCW_CW(LCTL(KC_MINUS), LCTL(KC_PLUS))}, // Zoom in/out
+    [BASE]  = {ENCODER_CCW_CW(KC_PGUP, KC_PGDN), ENCODER_CCW_CW(KC_PGUP, KC_PGDN)},    // Mouse wheel scroll
+    [MEDIA] = {ENCODER_CCW_CW(KC_MEDIA_PREV_TRACK, KC_MEDIA_NEXT_TRACK), ENCODER_CCW_CW(KC_MEDIA_PREV_TRACK, KC_MEDIA_NEXT_TRACK)}, // Track prev/next
+    [NAV]   = {ENCODER_CCW_CW(KC_HOME, KC_END), ENCODER_CCW_CW(KC_HOME, KC_END)},              // Start/End of line
+    [MOUSE] = {ENCODER_CCW_CW(MS_WHLL, MS_WHLR), ENCODER_CCW_CW(MS_WHLL, MS_WHLR)}, // Horizontal scroll
+    [SYM]   = {ENCODER_CCW_CW(LCTL(KC_Z), LCTL(KC_Y)), ENCODER_CCW_CW(LCTL(KC_Z), LCTL(KC_Y))},      // Undo/Redo
+    [NUM]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},            // Volume control
+    [FUN]   = {ENCODER_CCW_CW(LCTL(KC_MINUS), LCTL(KC_PLUS)), ENCODER_CCW_CW(LCTL(KC_MINUS), LCTL(KC_PLUS))}, // Zoom in/out
 };
 #endif
 // clang-format on
