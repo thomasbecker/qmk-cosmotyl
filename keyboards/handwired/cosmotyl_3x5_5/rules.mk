@@ -1,0 +1,11 @@
+# Build Options
+SERIAL_DRIVER = vendor
+WS2812_DRIVER = vendor
+REPEAT_KEY_ENABLE = yes
+
+# Trackball
+POINTING_DEVICE_DRIVER = pmw3360
+
+# Encoder
+ENCODER_ENABLE = yes
+ENCODER_MAP_ENABLE = yes

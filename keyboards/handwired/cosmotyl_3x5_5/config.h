@@ -1,0 +1,39 @@
+// Copyright 2022 Shem Sedrick (@ssedrick)
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
+
+#define BOOTMAGIC_ROW_RIGHT 6
+#define BOOTMAGIC_COLUMN_RIGHT 4
+
+#define WS2812_PIO_USE_PIO1
+#define WS2812_DI_PIN GP3
+
+#define SPLIT_TRANSPORT_MIRROR
+#define SPLIT_LAYER_STATE_ENABLE
+#define SPLIT_LED_STATE_ENABLE
+
+#define RGBLED_NUM 40
+#define RGB_MATRIX_LED_COUNT RGBLED_NUM
+#define RGB_MATRIX_SLEEP
+
+/* Trackball */
+#define SPI_SCK_PIN GP18
+#define SPI_MISO_PIN GP20
+#define SPI_MOSI_PIN GP19
+#define PMW33XX_CS_PIN GP29
+#define PMW33XX_CPI 12000
+#define PMW33XX_LIFTOFF_DISTANCE 0x00
+// #define POINTING_DEVICE_INVERT_Y // Optional: Inverts trackball Y
+// #define POINTING_DEVICE_INVERT_X // Optional: Inverts trackball X
+// #define ROTATIONAL_TRANSFORM_ANGLE -30 // Optional: Rotates the trackball
+#define POINTING_DEVICE_ROTATION_90
+#define POINTING_DEVICE_INVERT_Y
+#define POINTING_DEVICE_TASK_THROTTLE_MS 1
+#define SPLIT_POINTING_ENABLE
+#define POINTING_DEVICE_RIGHT
+// #define POINTING_DEVICE_DEBUG
+
+/* Reset */
+#define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
+#define RP2040_BOOTLOADER_DOUBLE_TAP_RESET_LED GP17

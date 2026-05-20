@@ -1,0 +1,161 @@
+{
+    "keyboard_name": "cosmotyl_3x5_5",
+    "manufacturer": "thomasbecker",
+    "url": "",
+    "maintainer": "thomasbecker",
+    "usb": {
+        "vid": "0x444D",
+        "pid": "0x3435",
+        "device_version": "0.0.1"
+    },
+    "build": {
+        "lto": true
+    },
+    "split": {
+        "enabled": true,
+        "main": "left",
+        "soft_serial_pin": "GP1",
+        "bootmagic": {
+            "matrix": [0, 0]
+        },
+        "matrix_pins": {
+            "right": {
+                "rows": ["GP4", "GP5", "GP6", "GP7", "GP8"],
+                "cols": ["GP28", "GP27", "GP26", "GP10", "GP9"]
+            }
+        }
+    },
+    "processor": "RP2040",
+    "bootloader": "rp2040",
+    "encoder": {
+        "rotary": [{ "pin_a": "GP29", "pin_b": "GP2" }]
+    },
+    "matrix_pins": {
+        "rows": ["GP4", "GP5", "GP6", "GP7", "GP8", "GP27"],
+        "cols": ["GP9", "GP10", "GP19", "GP20", "GP18"]
+    },
+    "diode_direction": "ROW2COL",
+    "features": {
+        "bootmagic": true,
+        "command": true,
+        "console": true,
+        "extrakey": true,
+        "mousekey": true,
+        "rgb_matrix": true,
+        "pointing_device": true
+    },
+    "rgblight": {
+        "pin": "GP3"
+    },
+    "rgb_matrix": {
+        "animations": {
+            "alphas_mods": true,
+            "gradient_up_down": true,
+            "gradient_left_right": true,
+            "breathing": true,
+            "band_sat": true,
+            "band_val": true,
+            "band_pinwheel_sat": true,
+            "band_pinwheel_val": true,
+            "band_spiral_sat": true,
+            "band_spiral_val": true,
+            "cycle_all": true,
+            "cycle_left_right": true,
+            "cycle_up_down": true,
+            "rainbow_moving_chevron": true,
+            "cycle_out_in": true,
+            "cycle_out_in_dual": true,
+            "cycle_pinwheel": true,
+            "cycle_spiral": true,
+            "dual_beacon": true,
+            "rainbow_beacon": true,
+            "rainbow_pinwheels": true,
+            "raindrops": true,
+            "jellybean_raindrops": true,
+            "hue_breathing": true,
+            "hue_pendulum": true,
+            "hue_wave": true,
+            "pixel_rain": true,
+            "pixel_flow": true,
+            "pixel_fractal": true,
+            "typing_heatmap": true,
+            "digital_rain": true,
+            "solid_reactive_simple": true,
+            "solid_reactive": true,
+            "solid_reactive_wide": true,
+            "solid_reactive_multiwide": true,
+            "solid_reactive_cross": true,
+            "solid_reactive_multicross": true,
+            "solid_reactive_nexus": true,
+            "solid_reactive_multinexus": true,
+            "splash": true,
+            "multisplash": true,
+            "solid_splash": true,
+            "solid_multisplash": true
+        },
+        "driver": "ws2812",
+        "default": {
+            "val": 255,
+            "sat": 255
+        },
+        "max_brightness": 255,
+        "split_count": [20, 20]
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                { "x": 0, "y": 0 },
+                { "x": 1, "y": 0 },
+                { "x": 2, "y": 0 },
+                { "x": 3, "y": 0 },
+                { "x": 4, "y": 0 },
+
+                { "x": 5, "y": 0 },
+                { "x": 6, "y": 0 },
+                { "x": 7, "y": 0 },
+                { "x": 8, "y": 0 },
+                { "x": 9, "y": 0 },
+
+                { "x": 0, "y": 1 },
+                { "x": 1, "y": 1 },
+                { "x": 2, "y": 1 },
+                { "x": 3, "y": 1 },
+                { "x": 4, "y": 1 },
+
+                { "x": 5, "y": 1 },
+                { "x": 6, "y": 1 },
+                { "x": 7, "y": 1 },
+                { "x": 8, "y": 1 },
+                { "x": 9, "y": 1 },
+
+                { "x": 0, "y": 2 },
+                { "x": 1, "y": 2 },
+                { "x": 2, "y": 2 },
+                { "x": 3, "y": 2 },
+                { "x": 4, "y": 2 },
+
+                { "x": 5, "y": 2 },
+                { "x": 6, "y": 2 },
+                { "x": 7, "y": 2 },
+                { "x": 8, "y": 2 },
+                { "x": 9, "y": 2 },
+
+                { "x": 4, "y": 3 },
+                { "x": 5, "y": 3 },
+                { "x": 6, "y": 3 },
+
+                { "x": 7, "y": 3 },
+                { "x": 8, "y": 3 },
+                { "x": 9, "y": 3 },
+
+                { "x": 4, "y": 4 },
+                { "x": 5, "y": 4 },
+
+                { "x": 7, "y": 4 },
+                { "x": 8, "y": 4 },
+
+                { "label": "encoder press", "x": 2, "y": 5 }
+            ]
+        }
+    }
+}
