@@ -6,3 +6,11 @@
 #pragma once
 #define MIRYOKU_CLIPBOARD_MAC
 #define MIRYOKU_ALPHAS = COLEMAKDHK
+
+// Tap-hold speed tuning (handedness map + flow-tap exclusions live in the
+// cosmotyl keymap.c). Flow Tap forces a tap when a key follows another quickly;
+// Chordal Hold settles same-hand chords as taps; Permissive Hold lets an
+// opposite-hand nested press trigger the hold without waiting the full term.
+#define FLOW_TAP_TERM 150
+#define CHORDAL_HOLD
+#define PERMISSIVE_HOLD
