@@ -12,7 +12,12 @@
 // rolls. Permissive Hold fires an opposite-hand mod as soon as another key is
 // tapped and released during the hold (release the letter before the mod), so
 // intentional mods (capitals, umlauts via ALT dead keys, shortcuts) are fast
-// without waiting out the tapping term. Flow Tap is intentionally NOT used: it
-// forced mod-taps to taps from press timing alone, eating intentional fast mods.
+// without waiting out the tapping term. Flow Tap covers the remaining gap: an
+// HRM pressed within FLOW_TAP_TERM of the previous letter settles as a tap,
+// killing the opposite-hand mid-typing misfires Chordal Hold can't (it only
+// covers same-hand). Trade-off: intentional mods begun mid-flow (mid-word
+// capitals, ALT umlauts) get eaten; if that bites, scope Flow Tap to exempt
+// Shift/ALT via get_flow_tap_term() — see docs/ai/cosmotyl-miryoku-tap-hold.md.
 #define CHORDAL_HOLD
 #define PERMISSIVE_HOLD
+#define FLOW_TAP_TERM 150
