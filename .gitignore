@@ -128,3 +128,6 @@ compile_commands.json
 via*.json
 /keyboards/**/keymaps/via/*
 /keyboards/**/keymaps/vial/*
+
+# Track AI-authored docs in this repo (overrides the global docs/ai/ ignore)
+!docs/ai/
