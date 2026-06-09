@@ -15,9 +15,10 @@
 // without waiting out the tapping term. Flow Tap covers the remaining gap: an
 // HRM pressed within FLOW_TAP_TERM of the previous letter settles as a tap,
 // killing the opposite-hand mid-typing misfires Chordal Hold can't (it only
-// covers same-hand). Trade-off: intentional mods begun mid-flow (mid-word
-// capitals, ALT umlauts) get eaten; if that bites, scope Flow Tap to exempt
-// Shift/ALT via get_flow_tap_term() — see docs/ai/cosmotyl-miryoku-tap-hold.md.
+// covers same-hand). Unscoped Flow Tap ate intentional mid-flow mods (mid-word
+// capitals, ALT umlauts: I->ti, ?->t/), so it's scoped to CTRL/GUI via
+// get_flow_tap_term() in the cosmotyl keymap.c (Shift T/N and ALT R/I exempt).
+// See docs/ai/cosmotyl-miryoku-tap-hold.md.
 #define CHORDAL_HOLD
 #define PERMISSIVE_HOLD
 #define FLOW_TAP_TERM 150

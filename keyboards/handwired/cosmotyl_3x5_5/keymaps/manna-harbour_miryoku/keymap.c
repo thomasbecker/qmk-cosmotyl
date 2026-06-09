@@ -48,6 +48,25 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
+// Scoped Flow Tap. Unscoped Flow Tap force-taps Shift/ALT pressed mid-flow, so
+// mid-word capitals come out as the Shift key's tap letter ("I" -> "ti",
+// "?" -> "t/"). Exempt the two mods fired fast on purpose — Shift (T/N) and
+// ALT (R/I, macOS Option umlauts) — and keep Flow Tap for CTRL (S/E) and
+// GUI (A/O). COLEMAKDHK uses the L-variants on both hands.
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    switch (keycode) {
+        case LSFT_T(KC_T):
+        case LSFT_T(KC_N):
+        case LALT_T(KC_R):
+        case LALT_T(KC_I):
+            return 0;
+    }
+    if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
+        return FLOW_TAP_TERM;
+    }
+    return 0;
+}
+
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     uint8_t layer = get_highest_layer(layer_state | default_layer_state);
 

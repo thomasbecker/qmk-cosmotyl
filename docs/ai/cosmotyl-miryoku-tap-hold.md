@@ -47,14 +47,15 @@ the keyboard keymap `keymap.c`.
 | `CHORDAL_HOLD` | **on** | Same-hand chords settle as **taps** (roll protection) |
 | `chordal_hold_layout` | explicit map | Alphas L/R by hand, thumbs/extras `*` (exempt) |
 | `PERMISSIVE_HOLD` | **on** | A key tapped+released during the hold settles the mod as a hold |
-| `FLOW_TAP_TERM` | **150 ms (unscoped)** | HRM within 150 ms of the previous letter → tap; covers opposite-hand mid-typing rolls |
+| `FLOW_TAP_TERM` | **150 ms (scoped)** | HRM within 150 ms of the previous letter → tap; **CTRL/GUI only** — Shift/ALT exempted via `get_flow_tap_term()` |
 | Hold On Other Key Press | **off** | — |
 | Auto Shift | on, non-alpha, 200 ms | stock Miryoku, unchanged |
 
 One-line summary: **pure-timing config + Chordal Hold + Permissive Hold + Flow
-Tap (150 ms, unscoped).** Same-hand rolls can't misfire (Chordal Hold);
-opposite-hand mid-typing rolls settle as taps (Flow Tap); intentional
-opposite-hand mods still fire fast on nested release when not mid-flow.
+Tap (150 ms, scoped to CTRL/GUI).** Same-hand rolls can't misfire (Chordal
+Hold); opposite-hand CTRL/GUI mid-typing rolls settle as taps (Flow Tap); Shift
+and ALT are exempt from Flow Tap so mid-word capitals and Option umlauts stay
+reliable; intentional opposite-hand mods still fire fast on nested release.
 
 ## How each mechanism works
 
@@ -93,7 +94,7 @@ the term. The decision becomes **release order**:
 This matches finger intent: for a capital you let go of the letter before
 Shift; for a fast roll you let go of the first key first.
 
-### Flow Tap — enabled (unscoped)
+### Flow Tap — enabled (scoped to CTRL/GUI)
 Flow Tap forces a mod-tap to a **tap** if it's pressed within `FLOW_TAP_TERM`
 (150 ms) of the **previous** key, when both keys are typing keys (the idea:
 during fast typing you mean letters, not mods). It decides from press timing
@@ -104,8 +105,16 @@ This is the targeted fix for the opposite-hand mid-typing misfire Chordal Hold
 can't catch (Chordal Hold only covers same-hand). The cost is the reason it was
 removed once before: a mod fired fast and on purpose right after a letter
 (mid-word capital, ALT umlaut, leading key of a fast shortcut) looks identical
-to an accidental overlap, so Flow Tap eats it. To fire such a mod, pause briefly
-(>150 ms, or >500 ms to fully reset flow) before the mod key.
+to an accidental overlap, so Flow Tap eats it.
+
+**Scoping (active).** Unscoped Flow Tap ate intentional mid-word capitals and
+Option umlauts — `I` came out as `ti`, `?` as `t/` (the Shift key `T`
+force-tapped to its letter). The `get_flow_tap_term()` override in `keymap.c`
+returns 0 for Shift (`T`/`N`) and ALT (`R`/`I`), so Flow Tap now applies to
+**CTRL (`S`/`E`) and GUI (`A`/`O`) only**. Shift/ALT keep fast capitals/umlauts;
+their residual exposure is the narrow Permissive-Hold opposite-hand roll case
+(see Tradeoffs / Diagnosing misfires). To deliberately fire a Flow-Tap'd CTRL/GUI
+mod mid-flow, pause briefly (>150 ms, or >500 ms to fully reset flow).
 
 Two built-in escape valves from the QMK source (`quantum/action_tapping.c`):
 - **Hotkey guard:** if GUI/CTRL/LALT is *already held*, Flow Tap is disabled, so
@@ -113,8 +122,6 @@ Two built-in escape valves from the QMK source (`quantum/action_tapping.c`):
   Shift is **not** guarded. (Miryoku uses `LALT_T` on both hands, so the LALT
   guard covers right-hand ALT too.)
 - **500 ms reset:** after any pause ≥500 ms, the next key is exempt.
-
-If the eaten intentional mods bite, switch to the scoped config below.
 
 ### Eagerness ordering, for reference
 Flow Tap (forces tap) ← Default (timing) → Permissive Hold (nested release →
@@ -164,21 +171,23 @@ press/release overlap is visible. Fixes from there are usually: a per-chord
 - **Opposite-hand roll misfires too often:** drop `PERMISSIVE_HOLD` (back to
   pure timing + Chordal Hold — intentional mods then need a deliberate hold), or
   add targeted `get_chordal_hold()` exceptions for the offending bigrams.
-- **Intentional mid-flow mods get eaten (capitals / umlauts):** scope Flow Tap
-  to exempt Shift/ALT — see "Fallback: scoped Flow Tap" below.
+- **Intentional mid-flow mods get eaten (capitals / umlauts):** already scoped —
+  Shift/ALT are exempt from Flow Tap (see "Scoped Flow Tap" below). If CTRL/GUI
+  capitals still bite, exempt those keys too.
 - **Flow Tap too aggressive / not enough:** tune `FLOW_TAP_TERM` (lower → fewer
   forced taps, fewer broken mods; higher → more roll protection).
 - **Want Flow Tap gone entirely:** remove `#define FLOW_TAP_TERM` from
   `custom_config.h` (back to Chordal + Permissive only).
 
-## Fallback: scoped Flow Tap
+## Scoped Flow Tap (active)
 
-If unscoped Flow Tap eats too many intentional mods (mid-word capitals, ALT
-umlauts), keep it for CTRL/GUI but exempt the two mods fired fast on purpose —
-**Shift (`T`/`N`)** and **ALT (`R`/`I`)** — by overriding `get_flow_tap_term()`
-in the cosmotyl `keymap.c`. Returning 0 disables Flow Tap for that key. Miryoku
-uses the `L`-variants on both hands (`MIRYOKU_ALPHAS = COLEMAKDHK`), so the
-right-hand mods are `LSFT_T`/`LALT_T`, not `RSFT_T`/`RALT_T`:
+Unscoped Flow Tap ate too many intentional mods (mid-word capitals, ALT
+umlauts), so it's now scoped: kept for CTRL/GUI but exempt for the two mods
+fired fast on purpose — **Shift (`T`/`N`)** and **ALT (`R`/`I`)** — by overriding
+`get_flow_tap_term()` in the cosmotyl `keymap.c`. Returning 0 disables Flow Tap
+for that key. Miryoku uses the `L`-variants on both hands
+(`MIRYOKU_ALPHAS = COLEMAKDHK`), so the right-hand mods are `LSFT_T`/`LALT_T`,
+not `RSFT_T`/`RALT_T`:
 
 ```c
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record,
@@ -227,8 +236,10 @@ opposite-hand case as their residual misfire. `FLOW_TAP_TERM` stays defined in
 - `5f47c35` — first tap-hold pass (Flow Tap + Chordal + Permissive, 180 ms).
 - `c64d16e` — drop Flow Tap, restore 200 ms term, data-driven LAYOUT,
   `g_led_config` row.
-- _working tree_ — re-enable Flow Tap unscoped at 150 ms to kill opposite-hand
-  mid-typing misfires; scoped variant documented above as fallback.
-  **Current state.**
+- `d76f88e` — re-enable Flow Tap unscoped at 150 ms to kill opposite-hand
+  mid-typing misfires.
+- _working tree_ — scope Flow Tap to CTRL/GUI: `get_flow_tap_term()` in
+  `keymap.c` exempts Shift (`T`/`N`) and ALT (`R`/`I`), fixing unscoped Flow Tap
+  eating mid-word capitals/umlauts (`I`→`ti`, `?`→`t/`). **Current state.**
 
 Branch `miryoku-latest`; nothing pushed.
